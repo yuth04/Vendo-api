@@ -9,9 +9,7 @@ use Illuminate\Http\Request;
 
 class AdminNotifyController extends Controller
 {
-    /**
-     * Get all admin notifications (new orders + system notifications), combined and sorted.
-     */
+
     public function getAll()
     {
         $orderNotifications = Order::with('user')
@@ -21,7 +19,6 @@ class AdminNotifyController extends Controller
             ->get()
             ->map(function ($order) {
                 $customerName = trim(($order->user->first_name ?? '') . ' ' . ($order->user->last_name ?? ''));
-
                 return [
                     'id' => $order->id,
                     'type' => 'order',
@@ -85,7 +82,6 @@ class AdminNotifyController extends Controller
         ]);
     }
 
-    // read (handles both order and system notifications by type)
     public function markAsRead(Request $request, $id)
     {
         $type = $request->query('type', 'system');
