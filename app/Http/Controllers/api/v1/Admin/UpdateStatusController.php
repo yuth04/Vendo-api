@@ -9,7 +9,6 @@ use App\Mail\OrderDeliveredMail;
 use App\Mail\OrderShippedMail;
 use App\Models\Notification;
 use App\Models\Order;
-use App\Models\Payment;
 use App\Services\SystemLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -122,7 +121,7 @@ class UpdateStatusController extends Controller
         ];
         $order->update([
             'status' => 'shipping',
-            'shipped_at' => now()->format('d-m-Y g:i:s A'),
+            'shipped_at' => now(),
         ]);
         $payment = $order->payment;
         if ($payment) {

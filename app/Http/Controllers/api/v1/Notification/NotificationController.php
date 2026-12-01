@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\api\v1\Admin;
+namespace App\Http\Controllers\api\v1\Notification;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
@@ -149,7 +149,7 @@ class NotificationController extends Controller
     public function destroy($id)
     {
         auth()->user()->notifications()->findOrFail($id)->delete();
-        
+
         return response()->json(['message' => 'Notification deleted']);
     }
 }

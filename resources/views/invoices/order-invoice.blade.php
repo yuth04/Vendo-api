@@ -370,7 +370,7 @@
                         {{ $order->user->email ?? 'N/A' }}
                         <br>
                         <span class="label">Contact:</span>
-                        {{ $order->contact ?? 'N/A' }}
+                        {{ $order->address->phone ?? 'N/A' }}
                     </div>
                 </td>
 
@@ -406,7 +406,7 @@
                     {{ $order->address->postal_code }}
                 @endif
                 <br>
-                Phone: {{ $order->address->phone ?? 'N/A' }}
+                Phone:{{ $order->address->phone ?? 'N/A' }}
             </div>
         @endif
 

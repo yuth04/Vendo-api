@@ -2,9 +2,10 @@
 
 
 
+use App\Http\Controllers\api\v1\Notification\AdminNotifyController;
 use App\Http\Controllers\api\v1\Admin\CouponController;
 use App\Http\Controllers\api\v1\Admin\ExchangeReturnController;
-use App\Http\Controllers\api\v1\Admin\NotificationController;
+use App\Http\Controllers\api\v1\Admin\InventoryController;
 use App\Http\Controllers\api\v1\Admin\ProductDamageController;
 use App\Http\Controllers\api\v1\Admin\ProductPermissionController;
 use App\Http\Controllers\api\v1\Admin\RefundReturnController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\api\v1\Marketing\CarouselController;
 use App\Http\Controllers\api\v1\CategoryController;
 use App\Http\Controllers\api\v1\Auth\GoogleAuthController;
 use App\Http\Controllers\api\v1\Marketing\DiscountController;
+use App\Http\Controllers\api\v1\Notification\NotificationController;
 use App\Http\Controllers\api\v1\NotifyController;
 use App\Http\Controllers\api\v1\Orders\OrderController;
 use App\Http\Controllers\api\v1\Orders\ReturnOrderController;
@@ -322,6 +324,13 @@ Route::prefix('v1')->group(function () {
             Route::get('/notifications', [NotificationController::class, 'notifications']);
             Route::get('/notifications/{id}', [NotificationController::class, 'getById']);
             Route::post('/notifications/{id}', [NotificationController::class, 'markAsSeen']);
+            // Route::get('/notifications', [AdminNotifyController::class, 'getAll']);
+            // Route::get('/notifications/unread-count', [AdminNotifyController::class, 'unreadCount']);
+            // Route::post('/notifications/{id}/read', [AdminNotifyController::class, 'markAsRead']);
+            // Route::post('/notifications/{id}/redirect', [AdminNotifyController::class, 'redirect']);
+            // Route::post('/notifications/read-all', [AdminNotifyController::class, 'markAllAsRead']);
+            // Route::delete('/notifications/{id}', [AdminNotifyController::class, 'delete']);
+            // Route::delete('/notifications/clear-all', [AdminNotifyController::class, 'clearAll']);
 
             // Reviews — moderation
             Route::get('/reviews-reply', [ReviewController::class, 'getAll']);
@@ -341,8 +350,16 @@ Route::prefix('v1')->group(function () {
                 Route::get('/stats', [DashboardController::class, 'stats']);
                 Route::get('/order-stats', [DashboardController::class, 'orderStat']);
                 Route::get('/most-sold-products', [DashboardController::class, 'mostSoldProducts']);
+                // Stock Management
                 Route::get('/stocks', [DashboardController::class, 'stock']);
-                Route::get('/stock-alert', [DashboardController::class, 'stockAlert']);
+                Route::get('/stock-alert', [DashboardController::class, 'stockAlerts']);
+                // Aging / old / dead stock 
+                Route::get('/aging-stock', [InventoryController::class, 'slowMovingStock']);
+                // View one batch 
+                Route::get('/batches/{id}', [InventoryController::class, 'show']);
+                // Summary
+                Route::get('/inventory/summary', [InventoryController::class, 'inventorySummary']);
+
             });
 
             // Users — management
@@ -370,12 +387,13 @@ Route::prefix('v1')->group(function () {
             });
             // System Log Routes
             Route::prefix('system-logs')->group(function () {
-                Route::get('/', [SystemLogController::class, 'index']);             
-                Route::get('/stats', [SystemLogController::class, 'statistics']);  
-                Route::get('/{id}', [SystemLogController::class, 'show']);          
-                Route::delete('/clear', [SystemLogController::class, 'clear']);      
-                Route::delete('/{id}', [SystemLogController::class, 'destroy']);     
+                Route::get('/', [SystemLogController::class, 'index']);
+                Route::get('/stats', [SystemLogController::class, 'statistics']);
+                Route::get('/{id}', [SystemLogController::class, 'show']);
+                Route::delete('/clear', [SystemLogController::class, 'clear']);
+                Route::delete('/{id}', [SystemLogController::class, 'destroy']);
             });
+
         });
     });
 
