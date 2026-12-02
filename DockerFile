@@ -1,8 +1,8 @@
+
 FROM richarvey/nginx-php-fpm:latest
 
 COPY . /var/www/html
 
-# Nginx + PHP-FPM runtime configuration
 ENV SKIP_COMPOSER=0 \
     WEBROOT=/var/www/html/public \
     PHP_ERRORS_STDERR=1 \
@@ -13,4 +13,4 @@ ENV SKIP_COMPOSER=0 \
     LOG_CHANNEL=stderr \
     COMPOSER_ALLOW_SUPERUSER=1
 
-CMD ["/start.sh"]
+CMD ["/bin/sh", "-c", "echo '===== PHP-FPM CONFIGURATION ====='; grep -R '^[[:space:]]*listen[[:space:]]*=' /etc/php* /usr/local/etc/php-fpm* 2>/dev/null || true; echo '===== PHP-FPM PROCESSES ====='; ps aux | grep '[p]hp-fpm' || true; echo '===== STARTING APPLICATION ====='; exec /start.sh"]
