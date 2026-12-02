@@ -1,34 +1,20 @@
-
 FROM richarvey/nginx-php-fpm:1.7.2
 
-WORKDIR /var/www/html
-
-# Allow Composer to run as root
-ENV COMPOSER_ALLOW_SUPERUSER=1
-
-# Copy Laravel application
 COPY . .
 
-# Install production dependencies during Docker build
-RUN composer install \
-    --no-dev \
-    --no-interaction \
-    --no-progress \
-    --prefer-dist \
-    --optimize-autoloader
+# Image config
+ENV SKIP_COMPOSER 1
+ENV WEBROOT /var/www/html/public
+ENV PHP_ERRORS_STDERR 1
+ENV RUN_SCRIPTS 1
+ENV REAL_IP_HEADER 1
 
-# Image configuration
-# Composer has already installed dependencies, so skip startup installation
-ENV SKIP_COMPOSER=1
-ENV WEBROOT=/var/www/html/public
-ENV PHP_ERRORS_STDERR=1
-ENV RUN_SCRIPTS=1
-ENV REAL_IP_HEADER=1
+# Laravel config
+ENV APP_ENV production
+ENV APP_DEBUG false
+ENV LOG_CHANNEL stderr
 
-# Laravel production configuration
-ENV APP_ENV=production
-ENV APP_DEBUG=false
-ENV LOG_CHANNEL=stderr
+# Allow composer to run as root
+ENV COMPOSER_ALLOW_SUPERUSER 1
 
-# Start Nginx and PHP-FPM
 CMD ["/start.sh"]
