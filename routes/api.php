@@ -73,6 +73,25 @@ Route::prefix('v1')->group(function () {
     Route::get('/health', function () {
         return response()->json(['status' => 'ok']);
     });
+    // Database health check
+    Route::get('/health/database', function () {
+        try {
+            DB::connection()->getPdo();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Database connection successful',
+                'database' => DB::connection()->getDatabaseName(),
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Database connection failed',
+            ], 500);
+        }
+    });
     Route::get('/run-scheduler', function (Request $request) {
         if ($request->header('X-Scheduler-Token') !== env('SCHEDULER_TOKEN')) {
             return response()->json(['message' => 'Unauthorized'], 401);
