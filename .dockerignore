@@ -1,35 +1,12 @@
-# Version control
-.git
-.gitignore
-
-# IDE / Editor files
-.idea
-.vscode
-*.sublime-project
-*.sublime-workspace
-
-# Local environment files (Render will inject these)
 .env
 .env.*
 !.env.example
-
-# Node.js dependencies (we only need compiled assets if you use Vite)
-node_modules
-npm-debug.log
-yarn-error.log
-
-# Laravel generated files and caches
-/vendor
-/storage/*.key
-/storage/logs/*
-/storage/framework/cache/*
-/storage/framework/sessions/*
-/storage/framework/views/*
-/bootstrap/cache/*
-/public/storage
+.git
+.github
+/node_modules
 /public/hot
+/public/storage
+/storage/*.key
+/vendor
 .phpunit.result.cache
-
-# System files
-.DS_Store
-Thumbs.db
+*.log

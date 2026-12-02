@@ -1,27 +1,16 @@
-FROM php:8.3-fpm-alpine
+FROM richarvey/nginx-php-fpm:latest
 
-# Install system dependencies and PHP extensions
-RUN apk add --no-cache nginx supervisor postgresql-dev icu-dev oniguruma-dev libzip-dev zip unzip git \
-    && docker-php-ext-install pdo pdo_pgsql pgsql mbstring bcmath intl zip opcache
+COPY . /var/www/html
 
-# Install Composer
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+# Nginx + PHP-FPM runtime configuration
+ENV SKIP_COMPOSER=0 \
+    WEBROOT=/var/www/html/public \
+    PHP_ERRORS_STDERR=1 \
+    RUN_SCRIPTS=1 \
+    REAL_IP_HEADER=1 \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    LOG_CHANNEL=stderr \
+    COMPOSER_ALLOW_SUPERUSER=1
 
-WORKDIR /var/www/html
-
-# Copy project files
-COPY . .
-
-# Install dependencies and set permissions (this step generates vendor directory)
-RUN composer install --no-dev --optimize-autoloader --no-interaction \
-    && mkdir -p storage/framework/{cache,sessions,views} storage/logs bootstrap/cache \
-    && chown -R www-data:www-data storage bootstrap/cache
-
-# Copy configuration files (ensure docker/ directory exists in your project)
-COPY docker/nginx.conf /etc/nginx/http.d/default.conf
-COPY docker/supervisord.conf /etc/supervisord.conf
-
-EXPOSE 8080
-
-# Start services (migration can be placed in Render's Pre-Deploy command, or kept here)
-CMD ["supervisord", "-c", "/etc/supervisord.conf"]
+CMD ["/start.sh"]
